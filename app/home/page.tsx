@@ -49,7 +49,7 @@ export default function Home() {
             <p className="text-xs text-gray-500 leading-relaxed font-medium">政策委員会、地方支部、各種プロジェクトの概要を共有します。</p>
           </Link>
 
-          <Link href="/advocacy" className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md hover:border-green-300 transition-all group block">
+          <Link href="/contacts" className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md hover:border-green-300 transition-all group block">
             <MessagesSquare className="w-10 h-10 text-green-500 mb-4 group-hover:scale-110 transition-transform" />
             <h3 className="text-lg font-bold mb-2 text-gray-900">コンタクト履歴</h3>
             <p className="text-xs text-gray-500 leading-relaxed font-medium">政党や省庁、各種団体への提言活動や交渉のログ・議事録を記録・共有します。</p>
