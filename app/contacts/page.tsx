@@ -815,7 +815,7 @@ export default function ContactsPage() {
                       onSave={v => handleUpdateTargetField(activeTarget.id, { furigana: v || null })}
                     />
                     <PersonalInfoField
-                      label="所属政党"
+                      label="所属団体"
                       value={activeTarget.political_party || ''}
                       placeholder="例: ○○党"
                       onSave={v => handleUpdateTargetField(activeTarget.id, { political_party: v || null })}
