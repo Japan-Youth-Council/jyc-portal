@@ -13,7 +13,7 @@ export default function LandingPage() {
       const { error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
         options: {
-          redirectTo: `${window.location.origin}`, 
+          redirectTo: `${window.location.origin}`,
         },
       });
       if (error) throw error;
@@ -25,24 +25,24 @@ export default function LandingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-center p-4">
-      
-      {/* メインコンテナ：全体をまとめる枠 */}
-      <div className="w-full max-w-xl space-y-6">
+    <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-center p-4 py-10">
+      {/* カレンダーが800px前後で見やすく収まるよう max-w-4xl に拡張 */}
+      <div className="w-full max-w-4xl space-y-6">
         
         {/* 上部ブロック：アプリの説明 */}
         <div className="bg-white p-8 sm:p-10 rounded-2xl shadow-sm border border-gray-200 text-center">
           <h1 className="text-3xl font-bold text-black mb-4">JYC Portal</h1>
           <p className="text-black text-sm sm:text-base leading-relaxed font-bold">
-            JYC Portalは、日本若者協議会（Japan Youth Council）の団体内での情報共有・蓄積を目的としたプラットフォームです。          </p>
+            JYC Portalは、日本若者協議会（Japan Youth Council）の団体内での情報共有・蓄積を目的としたプラットフォームです。
+          </p>
         </div>
 
-        {/* 下部ブロック：ログインと各種リンク */}
+        {/* 中部ブロック：ログインと各種リンク */}
         <div className="bg-white p-8 rounded-2xl shadow-sm border border-gray-200 text-center">
           <h2 className="text-lg font-bold text-black mb-6">ログイン/新規登録 して始める</h2>
           
           <div className="flex justify-center mb-6">
-            <button 
+            <button
               onClick={handleGoogleLogin}
               disabled={isLoading}
               className="w-full max-w-sm flex items-center justify-center gap-3 bg-white border border-gray-300 text-black font-bold py-3.5 px-6 rounded-lg hover:bg-gray-50 transition shadow-sm disabled:opacity-50"
@@ -68,6 +68,17 @@ export default function LandingPage() {
             <Link href="/privacy" className="hover:text-black hover:underline transition">
               プライバシーポリシー
             </Link>
+          </div>
+        </div>
+
+        {/* 下部ブロック：Googleカレンダー埋め込み */}
+        <div className="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-gray-200">
+          <div className="w-full overflow-hidden rounded-lg">
+            <iframe
+              src="https://calendar.google.com/calendar/embed?src=youthcommissionjapan%40gmail.com&ctz=Asia%2FTokyo"
+              title="JYC Calendar"
+              className="w-full h-[500px] sm:h-[600px] border-0"
+            />
           </div>
         </div>
 
