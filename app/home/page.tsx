@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { BookOpen, MessagesSquare, KanbanSquare, Users } from 'lucide-react';
+import { BookOpen, MessagesSquare, KanbanSquare, Users, Calendar } from 'lucide-react';
 
 export default function Home() {
   const router = useRouter();
@@ -62,6 +62,22 @@ export default function Home() {
           </Link>
           
         </div>
+
+        {/* Googleカレンダー埋め込みエリア */}
+        <section className="mt-10 bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+          <div className="flex items-center gap-2.5 mb-4">
+            <Calendar className="w-6 h-6 text-blue-500" />
+            <h3 className="text-lg font-bold text-gray-900">活動カレンダー</h3>
+          </div>
+          <div className="w-full overflow-hidden rounded-lg border border-gray-100">
+            <iframe
+              src="https://calendar.google.com/calendar/embed?src=youthcommissionjapan%40gmail.com&ctz=Asia%2FTokyo"
+              title="JYC 活動カレンダー"
+              className="w-full h-[550px] sm:h-[650px] border-0"
+            />
+          </div>
+        </section>
+
       </main>
     </div>
   );
