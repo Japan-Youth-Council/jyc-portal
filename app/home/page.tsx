@@ -71,7 +71,7 @@ export default function Home() {
           </div>
           <div className="w-full overflow-hidden rounded-lg border border-gray-100">
             <iframe
-              src="https://calendar.google.com/calendar/embed?src=youthcommissionjapan%40gmail.com&ctz=Asia%2FTokyo"
+              src="https://calendar.google.com/calendar/embed?src=youthcommissionjapan%40gmail.com&ctz=Asia%2FTokyo&mode=AGENDA"
               title="JYC 活動カレンダー"
               className="w-full h-[550px] sm:h-[650px] border-0"
             />
